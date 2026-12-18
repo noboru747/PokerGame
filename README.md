@@ -8,6 +8,15 @@ npm run dev     # http://localhost:5173
 npm test        # engine 單元測試（Node 內建 test runner，零依賴）
 ```
 
+線上版：https://pokergame.wanibanana.workers.dev
+
+部署（Cloudflare Workers 靜態資源，需 Node ≥ 22.19）：
+
+```bash
+cd apps/web
+npm run deploy  # = build + wrangler deploy，Worker 名稱見 wrangler.jsonc
+```
+
 ## 架構
 
 ```
