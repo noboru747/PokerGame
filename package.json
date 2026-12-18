@@ -1,0 +1,11 @@
+{
+  "name": "ghostpoker",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "npm run dev -w @ghostpoker/web",
+    "build": "npm run build -w @ghostpoker/web",
+    "test": "npm test -w @ghostpoker/engine"
+  }
+}
