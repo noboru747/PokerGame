@@ -44,11 +44,15 @@ export function PixiStage({ entry, view, send }: Props) {
         renderer.root.position.set((width - L.w * s) / 2, (height - L.h * s) / 2);
       };
       app.renderer.on('resize', fit);
+      // resizeTo 只聽 window resize；操作面板展開收合也會改變容器大小，所以直接觀察容器
+      const observer = new ResizeObserver(() => app.resize());
+      observer.observe(host);
       app.resize();
       fit();
       renderer.update(viewRef.current);
 
       cleanup = () => {
+        observer.disconnect();
         app.renderer.off('resize', fit);
         tweener.destroy();
         renderer.destroy();

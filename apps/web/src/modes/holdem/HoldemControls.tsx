@@ -8,9 +8,12 @@ export function HoldemControls({ view, send }: ControlsProps) {
   const v = view as HoldemView;
   const legal = v.legal;
   const [raiseTo, setRaiseTo] = useState(0);
+  // 手機上加注面板預設收起，讓牌桌保有高度
+  const [raiseOpen, setRaiseOpen] = useState(false);
 
   useEffect(() => {
     if (legal) setRaiseTo(legal.minRaiseTo);
+    else setRaiseOpen(false);
   }, [legal?.minRaiseTo, legal?.maxRaiseTo, v.toAct, v.street, v.handNo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const act = (a: HoldemAction) => send(a);
@@ -35,7 +38,7 @@ export function HoldemControls({ view, send }: ControlsProps) {
 
       {legal && (
         <>
-          <div className="btn-row">
+          <div className="btn-row act-row">
             <button className="btn danger" onClick={() => act({ type: 'fold' })}>棄牌</button>
             {legal.canCheck ? (
               <button className="btn" onClick={() => act({ type: 'check' })}>過牌</button>
@@ -44,9 +47,14 @@ export function HoldemControls({ view, send }: ControlsProps) {
                 {legal.callAmount >= me.chips ? `全下 ${legal.callAmount}` : `跟注 ${legal.callAmount}`}
               </button>
             )}
+            {legal.canRaise && (
+              <button className="btn primary raise-toggle" onClick={() => setRaiseOpen((o) => !o)}>
+                {raiseOpen ? '收起' : '加注…'}
+              </button>
+            )}
           </div>
           {legal.canRaise && (
-            <div className="raise">
+            <div className={`raise ${raiseOpen ? 'open' : ''}`}>
               <div className="btn-row small">
                 <button onClick={() => setRaiseTo(legal.minRaiseTo)}>最小</button>
                 <button onClick={() => setRaiseTo(potFraction(0.5))}>½ 池</button>

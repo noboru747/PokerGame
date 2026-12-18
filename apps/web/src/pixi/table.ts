@@ -74,8 +74,10 @@ export const PORTRAIT: TableLayout = {
   pickAt: { x: 270, y: 625 },
 };
 
+/** 挑縮放後畫面最大的那套版面。 */
 export function pickLayout(width: number, height: number): TableLayout {
-  return width / height < 0.85 ? PORTRAIT : LANDSCAPE;
+  const fit = (L: TableLayout) => Math.min(width / L.w, height / L.h);
+  return fit(PORTRAIT) > fit(LANDSCAPE) ? PORTRAIT : LANDSCAPE;
 }
 
 export interface RendererContext {
